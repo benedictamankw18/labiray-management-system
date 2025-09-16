@@ -1,0 +1,42 @@
+# Visual Studio
+.vs
+.suo
+.user
+.userosscache
+.sln.docstates
+
+# Build
+bin
+obj
+Backup
+DatabaseTest
+
+# Packages
+packages
+.exe
+.dll
+.pdb
+.log
+
+# Others
+.htm
+.bat
+UpgradeLog.htm
+n u g e t . e x e 
+ 
+ # Ignore nuget.exe
+nuget.exe
+Owen/nuget.exe
+
+# Ignore Visual Studio build outputs
+bin/
+obj/
+.vs/
+packages/
+Backup*/
+*.exe
+*.dll
+*.pdb
+*.log
+*.htm
+*.bat

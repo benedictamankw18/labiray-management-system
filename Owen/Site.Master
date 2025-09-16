@@ -1,0 +1,152 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="Owen.Site" %>
+
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title><asp:ContentPlaceHolder ID="TitleContent" runat="server"></asp:ContentPlaceHolder></title>
+    <link href="bootstrap.5.3.3/content/Content/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+    
+    <style>
+    :root {
+            --primary-color: #1abc9c;
+            --primary-dark: #159c86;
+            --dark-blue: #2a3f54;
+            --error-red: #e74c3c;
+        }
+        
+        .bgprimary{
+            background-color: #1abc9c;
+        }
+
+        .btn-primary{
+            background-color: #1abc9c;
+        }
+        <%-- body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(120deg, var(--dark-blue) 0%, var(--primary-color) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        } --%>
+        </style>
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager ID="ScriptManager1" runat="server"></asp:ScriptManager>
+        <nav class="navbar navbar-expand-lg navbar-dark bgprimary">
+            <div class="container">
+                <a class="navbar-brand fw-bold" href="Default.aspx">
+                    <i class="fas fa-graduation-cap me-2"></i>
+                    Learning Management System
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav me-auto">
+                        <!-- Dashboard - Available to all users -->
+                        <li class="nav-item">
+                            <asp:HyperLink ID="lnkDashboard" runat="server" CssClass="nav-link" NavigateUrl="~/Default.aspx">
+                                <i class="fas fa-tachometer-alt me-1"></i>Home
+                            </asp:HyperLink>
+                        </li>
+
+                        <!-- Admin Only Menu Items -->
+                        <asp:Panel ID="pnlAdminMenu" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="adminDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-cog me-1"></i>Administration
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="adminDropdown">
+                                    <li><asp:HyperLink ID="lnkUsers" runat="server" CssClass="dropdown-item" NavigateUrl="~/AdminDashboard.aspx">
+                                        <i class="fas fa-users me-2"></i>Dashboard</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkAddUser" runat="server" CssClass="dropdown-item" NavigateUrl="~/AddUser.aspx">
+                                        <i class="fas fa-user-plus me-2"></i>Add User</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkReports" runat="server" CssClass="dropdown-item" NavigateUrl="~/Reports.aspx">
+                                        <i class="fas fa-chart-bar me-2"></i>Reports</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkSettings" runat="server" CssClass="dropdown-item" NavigateUrl="~/Settings.aspx">
+                                        <i class="fas fa-wrench me-2"></i>Settings</asp:HyperLink></li>
+                                </ul>
+                            </li>
+                        </asp:Panel>
+
+                        <!-- Teacher Menu Items -->
+                        <asp:Panel ID="pnlTeacherMenu" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="teacherDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-chalkboard-teacher me-1"></i>Teaching
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="teacherDropdown">
+                                    <li><asp:HyperLink ID="lnkTeacherDashboard" runat="server" CssClass="dropdown-item" NavigateUrl="~/TeacherDashboard.aspx">
+                                        <i class="fas fa-tachometer-alt me-2"></i>My Dashboard</asp:HyperLink></li>
+                                    <%-- <li><asp:HyperLink ID="lnkCreateCourse" runat="server" CssClass="dropdown-item" NavigateUrl="~/CreateCourse.aspx">
+                                        <i class="fas fa-plus-circle me-2"></i>Create Course</asp:HyperLink></li> --%>
+                                    <li><asp:HyperLink ID="lnkMyCourses" runat="server" CssClass="dropdown-item" NavigateUrl="~/TeacherDashboard.aspx">
+                                        <i class="fas fa-book me-2"></i>My Courses</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkTeacherReports" runat="server" CssClass="dropdown-item" NavigateUrl="~/TeacherReports.aspx">
+                                        <i class="fas fa-chart-line me-2"></i>Reports</asp:HyperLink></li>
+                                </ul>
+                            </li>
+                        </asp:Panel>
+
+                        <!-- Student Menu Items -->
+                        <asp:Panel ID="pnlStudentMenu" runat="server" Visible="false">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="studentDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="fas fa-user-graduate me-1"></i>Learning
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="studentDropdown">
+                                    <li><asp:HyperLink ID="lnkStudentDashboard" runat="server" CssClass="dropdown-item" NavigateUrl="~/StudentDashboard.aspx">
+                                        <i class="fas fa-tachometer-alt me-2"></i>My Dashboard</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkEnrollCourse" runat="server" CssClass="dropdown-item" NavigateUrl="~/EnrollCourse.aspx">
+                                        <i class="fas fa-search-plus me-2"></i>Browse Courses</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkMyEnrollments" runat="server" CssClass="dropdown-item" NavigateUrl="~/StudentDashboard.aspx">
+                                        <i class="fas fa-book-open me-2"></i>My Courses</asp:HyperLink></li>
+                                    <li><asp:HyperLink ID="lnkStudentReports" runat="server" CssClass="dropdown-item" NavigateUrl="~/StudentReports.aspx">
+                                        <i class="fas fa-chart-pie me-2"></i>My Progress</asp:HyperLink></li>
+                                </ul>
+                            </li>
+                        </asp:Panel>
+
+                        <!-- Courses - Available to all users -->
+                        <li class="nav-item">
+                            <asp:HyperLink ID="lnkCourses" runat="server" CssClass="nav-link" NavigateUrl="~/Courses.aspx">
+                                <i class="fas fa-book me-1"></i>Courses
+                            </asp:HyperLink>
+                        </li>
+                    </ul>
+
+                    <!-- User Info and Logout -->
+                    <ul class="navbar-nav">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle me-1"></i>
+                                <asp:Label ID="lblUser" runat="server" CssClass="d-inline"></asp:Label>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li><asp:HyperLink ID="lnkProfile" runat="server" CssClass="dropdown-item" NavigateUrl="~/Profile.aspx">
+                                    <i class="fas fa-user-edit me-2"></i>My Profile</asp:HyperLink></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li><asp:LinkButton ID="btnLogout" runat="server" CssClass="dropdown-item" OnClick="btnLogout_Click">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Logout</asp:LinkButton></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+        <div class="container mt-4">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </div>
+    </form>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script src="bootstrap.5.3.3/content/Scripts/bootstrap.bundle.min.js"></script>
+</body>
+</html>
